@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/ksp_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: Root@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+jwt:
+  secret: a25vd2xlZGdlc2hhcmluZ3BsYXRmb3Jtc2VjcmV0a2V5Zm9yamd0YXV0aGVudGljYXRpb24xMjM= # Base64 encoded secret key "knowledgesharingplatformsecretkeyforjgtauthentication123"
+  expiration: 86400000 # 24 hours in ms
+
+ai:
+  api:
+    key: ${AI_API_KEY:mock_key_for_dev}
+
+server:
+  port: 8080
